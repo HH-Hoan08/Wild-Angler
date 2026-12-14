@@ -151,5 +151,5 @@ Thumbs.db
 /Assets/Third-party packages.meta
 
 # Hide Folder not in use
-/Assets/Benchmark/
-/Assets/Benchmark.meta
+/Assets/Benchmarks/
+/Assets/Benchmarks.meta
