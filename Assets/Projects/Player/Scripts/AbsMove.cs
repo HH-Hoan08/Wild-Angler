@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,15 +18,13 @@ namespace Projects.Player
         protected AbsMove(
             Rigidbody rb,
             Transform transform,
-            InputAction move,
-            InputAction sprint,
-
+            PlayerBinder binder,
             float moveSpeed)
         {
             this._rb = rb;
             this._transform = transform;
-            this._move = move;
-            this._sprint = sprint;
+            this._move = binder.GetAction(NameInputAction.Move);
+            this._sprint = binder.GetAction(NameInputAction.Sprint);
             this._moveSpeed = moveSpeed;
         }
         

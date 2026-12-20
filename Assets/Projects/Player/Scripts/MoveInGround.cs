@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Projects.Player
 {
@@ -8,9 +7,8 @@ namespace Projects.Player
         public MoveInGround(
             Rigidbody rb,
             Transform transform,
-            InputAction move,
-            InputAction sprint,
-            float moveSpeed) : base(rb, transform, move, sprint, moveSpeed) { }
+            PlayerBinder binder,
+            float moveSpeed) : base(rb, transform, binder, moveSpeed) { }
 
         public override void Move()
         {

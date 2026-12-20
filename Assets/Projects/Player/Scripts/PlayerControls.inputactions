@@ -37,6 +37,26 @@
                     "priority": 0
                 },
                 {
+                    "name": "Attack",
+                    "type": "Button",
+                    "id": "14c89f2b-ec8e-4141-a9f6-055bb5d9a11b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Caught",
+                    "type": "Button",
+                    "id": "64c48ac3-9d5b-4c37-b6d2-089da1e3ddd5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Look",
                     "type": "PassThrough",
                     "id": "43a5e041-a20c-46c7-a4c0-c121991d710b",
@@ -57,6 +77,17 @@
                     "groups": "",
                     "action": "Move",
                     "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "047ea305-45f5-48d9-87ab-02be01442786",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Caught",
+                    "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
@@ -133,6 +164,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Look",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a3ebb6a1-4b56-42a0-8676-81f81b9e6e6c",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
