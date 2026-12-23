@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Projects.Core.EventBus;
 namespace Projects.Core.GameEvents
 {  
     public class GameplayEventTester : MonoBehaviour
@@ -14,7 +15,7 @@ namespace Projects.Core.GameEvents
             _currentHp = _maxHp;
         }   
 
-         private void Update()
+        private void Update()
         {   
             if(Keyboard.current == null) return;
 
