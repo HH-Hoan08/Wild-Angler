@@ -9,7 +9,6 @@ namespace Projects.Core.GameEvents
         [SerializeField] private float _maxHp = 100;
         private float _currentHp = 100;
 
-
         private void Awake()
         {
             _currentHp = _maxHp;
