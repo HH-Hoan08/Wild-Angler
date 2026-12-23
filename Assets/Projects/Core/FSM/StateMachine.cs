@@ -7,12 +7,13 @@ namespace Projects.Core.FSM
     {
         private readonly struct Transition
         {
-            public readonly IState state;
-            public readonly Func<bool> condition;
+            public readonly IState State;
+            public readonly Func<bool> Condition;
+
             public Transition(IState state, Func<bool> condition)
             {
-                this.state = state;
-                this.condition = condition;
+                State = state;
+                Condition = condition;
             }
         }
         
@@ -80,13 +81,13 @@ namespace Projects.Core.FSM
         {
             for (int i = 0; i < _anyTransition.Count; i++)
             {
-                if (_anyTransition[i].condition()) return _anyTransition[i].state;
+                if (_anyTransition[i].Condition()) return _anyTransition[i].State;
             }
             if (_currentTransition != null)
             {
                 for (int i = 0; i < _currentTransition.Count; i++)
                 {
-                    if (_currentTransition[i].condition()) return _currentTransition[i].state;
+                    if (_currentTransition[i].Condition()) return _currentTransition[i].State;
                 }
             }
             return null;
@@ -100,7 +101,6 @@ namespace Projects.Core.FSM
             if (ruleState != null) ChangeState(ruleState);
             CurrentState?.Update();
         }
-
         public void FixedUpdate() { CurrentState?.FixedUpdate(); }
         #endregion  
     }
