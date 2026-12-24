@@ -1,3 +1,4 @@
+using Projects.Player.Scripts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,8 +21,11 @@ namespace Projects.Player
         [SerializeField] private float _rayLength = 1.1f;
         [SerializeField] private LayerMask _walkableLayers;
 
+        [Header("Scripts")]
+        [SerializeField] private EntityController _entity;
         [Header("Debug UI / Giao diện gỡ lỗi")]
         [SerializeField] private TMP_Text _textLog;
+        
         #endregion
 
         #region Variables: Internal References & States
@@ -45,6 +49,8 @@ namespace Projects.Player
             _playerInput = GetComponent<PlayerInput>();
             _binder = new PlayerBinder(_playerInput);
 
+            _entity = GetComponent<EntityController>();
+            _entity?.SetMoveSpeed(_moveSpeed);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
 

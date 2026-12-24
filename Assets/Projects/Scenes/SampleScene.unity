@@ -3454,7 +3454,6 @@ GameObject:
   - component: {fileID: 2018212575}
   - component: {fileID: 2018212576}
   - component: {fileID: 2018212579}
-  - component: {fileID: 2018212580}
   - component: {fileID: 2018212578}
   m_Layer: 0
   m_Name: Player
@@ -3601,6 +3600,14 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 43a5e041-a20c-46c7-a4c0-c121991d710b
     m_ActionName: 'Player/Look[/Mouse/delta]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 14c89f2b-ec8e-4141-a9f6-055bb5d9a11b
+    m_ActionName: 'Player/Attack[/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 64c48ac3-9d5b-4c37-b6d2-089da1e3ddd5
+    m_ActionName: 'Player/Caught[/Keyboard/g]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -3626,6 +3633,7 @@ MonoBehaviour:
   _walkableLayers:
     serializedVersion: 2
     m_Bits: 24
+  _entity: {fileID: 2018212579}
   _textLog: {fileID: 676475775}
 --- !u!54 &2018212578
 Rigidbody:
@@ -3661,25 +3669,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2018212569}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 049ae089674d20ce5a585cca0e673cde, type: 3}
+  m_Script: {fileID: 11500000, guid: 87cbcf3d27b15fa088c1e37be8375df7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projects.Benchmarks.BenchmarkRunner
-  _iterations: 100000
---- !u!114 &2018212580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2018212569}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3400771b132b1a0ca8a29e6638da5e79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projects.Benchmarks.BenchmarkLogger
-  _runner: {fileID: 2018212579}
+  m_EditorClassIdentifier: Assembly-CSharp::Projects.Player.Scripts.EntityController
+  _turnSpeed: 12
+  _animator: {fileID: 0}
 --- !u!1 &2146822057
 GameObject:
   m_ObjectHideFlags: 0
