@@ -3453,7 +3453,6 @@ GameObject:
   - component: {fileID: 2018212570}
   - component: {fileID: 2018212575}
   - component: {fileID: 2018212576}
-  - component: {fileID: 2018212579}
   - component: {fileID: 2018212578}
   m_Layer: 0
   m_Name: Player
@@ -3633,7 +3632,7 @@ MonoBehaviour:
   _walkableLayers:
     serializedVersion: 2
     m_Bits: 24
-  _entity: {fileID: 2018212579}
+  _animator: {fileID: 0}
   _textLog: {fileID: 676475775}
 --- !u!54 &2018212578
 Rigidbody:
@@ -3662,20 +3661,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &2018212579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2018212569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87cbcf3d27b15fa088c1e37be8375df7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projects.Player.Scripts.EntityController
-  _turnSpeed: 12
-  _animator: {fileID: 0}
 --- !u!1 &2146822057
 GameObject:
   m_ObjectHideFlags: 0

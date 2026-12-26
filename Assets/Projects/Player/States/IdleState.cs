@@ -1,15 +1,15 @@
 using Projects.Player.Scripts;
-using System;
 using UnityEngine;
 using Projects.Core.FSM;
+
 namespace Projects.Player.States
 {
     public class IdleState : BaseEntityState
     {
-        public IdleState(EntityController entity, StateMachine machine)
-        : base(entity, machine) { }
-
         private static readonly int IdleHash = Animator.StringToHash("Idle");
+
+        public IdleState(PlayerController player, StateMachine machine)
+            : base(player, machine) { }
 
         public override void Enter()
         {
@@ -19,10 +19,9 @@ namespace Projects.Player.States
 
         public override void Update()
         {
-            if (Entity.MoveInput.sqrMagnitude > 0.01f)
+            if (Player.MoveInput.sqrMagnitude > 0.01f)
             {
-                Machine.ChangeState(Entity.MoveState);
-                return;
+                Machine.ChangeState(Player.MoveState);
             }
         }
     }

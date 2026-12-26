@@ -80,17 +80,6 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "",
-                    "id": "047ea305-45f5-48d9-87ab-02be01442786",
-                    "path": "<Keyboard>/g",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Caught",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
                     "name": "up",
                     "id": "9bb84159-42f6-405c-8727-e50f7a6d0933",
                     "path": "<Keyboard>/w",
@@ -175,6 +164,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "047ea305-45f5-48d9-87ab-02be01442786",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Caught",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

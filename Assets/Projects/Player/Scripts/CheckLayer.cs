@@ -1,59 +1,45 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Projects.Player
 {
-    internal class CheckLayer
+    public class CheckLayer
     {
-        public enum SurfaceType { None, Ground, Water, ex1, ex2, ex3 }
-        public SurfaceType surface { set; get; } = SurfaceType.None; /* => */ public bool IsGrounded => surface != SurfaceType.None;
-        private RaycastHit _groundHit;
+        public enum SurfaceType { None, Ground, Water }
 
-        //Get value in PlayerController: MonoBehaviour / Lấy dữ liệu từ PlayerController: MonoBehaviour
-        private readonly Transform _cameraPlayer;
+        private static readonly int WaterLayer = LayerMask.NameToLayer("Water");
+        private static readonly int GroundLayer = LayerMask.NameToLayer("Ground");
+
+        public SurfaceType Surface { get; private set; } = SurfaceType.None;
+        public bool IsGrounded => Surface != SurfaceType.None;
+
+        private readonly Transform _origin;
         private readonly float _rayLength;
         private readonly LayerMask _walkableLayers;
+        private RaycastHit _groundHit;
 
-        public CheckLayer(Transform _cameraPlayer, float _rayLength, LayerMask _walkableLayers)
+        public CheckLayer(Transform origin, float rayLength, LayerMask walkableLayers)
         {
-            this._cameraPlayer = _cameraPlayer;
-            this._rayLength = _rayLength;
-            this._walkableLayers = _walkableLayers;
+            _origin = origin;
+            _rayLength = rayLength;
+            _walkableLayers = walkableLayers;
         }
 
         public void CheckSurface()
         {
-            // Downward raycast detection / Bắn tia dò mặt đất hướng xuống
-            if (Physics.Raycast(_cameraPlayer.position, Vector3.down, out _groundHit, _rayLength, _walkableLayers))
+            if (!Physics.Raycast(_origin.position, Vector3.down, out _groundHit, _rayLength, _walkableLayers))
             {
-                // Layer-to-Name resolution / Lấy tên layer va chạm
-                string layerName = LayerMask.LayerToName(_groundHit.collider.gameObject.layer);
-
-                // Surface type mapping / Ánh xạ loại bề mặt tương ứng
-                switch (layerName)
-                {
-                    case "Water":
-                        surface = SurfaceType.Water;
-                        break;
-
-                    case "ex1":
-                        surface = SurfaceType.ex1;
-                        break;
-
-                    case "Ground":
-                    default:
-                        surface = SurfaceType.Ground;
-                        break;
-                }
+                Surface = SurfaceType.None;
+                return;
             }
+
+            int hitLayer = _groundHit.collider.gameObject.layer;
+
+            if (hitLayer == WaterLayer)
+                Surface = SurfaceType.Water;
+            else if (hitLayer == GroundLayer)
+                Surface = SurfaceType.Ground;
             else
-            {
-                // Airborne fallback / Mặc định trạng thái trên không
-                surface = SurfaceType.None;
-            }
+                Surface = SurfaceType.Ground;
         }
     }
 }

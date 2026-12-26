@@ -1,22 +1,23 @@
-using System;
 using UnityEngine;
 using Projects.Core.FSM;
+
 namespace Projects.Player.Scripts
 {
     public abstract class BaseEntityState : IState
     {
-        protected readonly EntityController Entity;
+        protected readonly PlayerController Player;
         protected readonly StateMachine Machine;
         protected readonly Rigidbody Rb;
         protected readonly Animator Anim;
 
-        protected BaseEntityState(EntityController entity, StateMachine machine)
+        protected BaseEntityState(PlayerController player, StateMachine machine)
         {
-            Entity = entity;
+            Player = player;
             Machine = machine;
-            Rb = entity.Rb;
-            Anim = entity.Anim;
+            Rb = player.Rb;
+            Anim = player.Anim;
         }
+
         public virtual void Enter() { }
         public virtual void Update() { }
         public virtual void FixedUpdate() { }

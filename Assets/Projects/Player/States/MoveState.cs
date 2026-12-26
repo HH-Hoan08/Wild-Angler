@@ -1,16 +1,16 @@
 using Projects.Player.Scripts;
-using System;
 using UnityEngine;
 using Projects.Core.FSM;
+
 namespace Projects.Player.States
 {
     public class MoveState : BaseEntityState
     {
         private static readonly int MoveHash = Animator.StringToHash("Move");
         private Vector3 _moveDirection;
-        
-        public MoveState(EntityController entity, StateMachine machine)
-            : base(entity, machine) { }
+
+        public MoveState(PlayerController player, StateMachine machine)
+            : base(player, machine) { }
 
         public override void Enter()
         {
@@ -20,28 +20,23 @@ namespace Projects.Player.States
 
         public override void Update()
         {
-            Vector2 input = Entity.MoveInput;
+            Vector2 input = Player.MoveInput;
             if (input.sqrMagnitude <= 0.01f)
             {
-                Machine.ChangeState(Entity.IdleState);
+                Machine.ChangeState(Player.IdleState);
                 return;
             }
 
-            _moveDirection = new Vector3(input.x, 0f, input.y).normalized;
+            _moveDirection = (Player.transform.right * input.x + Player.transform.forward * input.y).normalized;
         }
 
         public override void FixedUpdate()
         {
-            // Logic vật lý luôn đặt trong FixedUpdate().
-            Vector3 targetVelocity = _moveDirection * Entity.MoveSpeed;
-            targetVelocity.y = Rb.linearVelocity.y;
-            Rb.linearVelocity = targetVelocity;
-
-            if (_moveDirection.sqrMagnitude > 0.01f)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(_moveDirection, Vector3.up);
-                Rb.MoveRotation(Quaternion.Slerp(Rb.rotation, targetRotation, Entity.TurnSpeed * Time.fixedDeltaTime));
-            }
+            float speed = Player.IsSprinting ? Player.MoveSpeed * 1.8f : Player.MoveSpeed;
+            Rb.linearVelocity = new Vector3(
+                _moveDirection.x * speed,
+                Rb.linearVelocity.y,
+                _moveDirection.z * speed);
         }
     }
 }

@@ -1,4 +1,5 @@
-using Projects.Player.Scripts;
+using Projects.Core.FSM;
+using Projects.Player.States;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,23 +22,31 @@ namespace Projects.Player
         [SerializeField] private float _rayLength = 1.1f;
         [SerializeField] private LayerMask _walkableLayers;
 
-        [Header("Scripts")]
-        [SerializeField] private EntityController _entity;
+        [Header("Visual")]
+        [SerializeField] private Animator _animator;
+
         [Header("Debug UI / Giao diện gỡ lỗi")]
         [SerializeField] private TMP_Text _textLog;
-        
         #endregion
 
         #region Variables: Internal References & States
         private Rigidbody _rb;
         private PlayerInput _playerInput;
         private PlayerBinder _binder;
-        private AbsMove _movementGround;
         private CheckLayer _checkLayer;
+        private StateMachine _stateMachine;
 
         private float _currentSpeed;
         private float _xRotation = 0f;
-        private AbsMove _currentMovement;
+
+        public Rigidbody Rb => _rb;
+        public Animator Anim => _animator;
+        public float MoveSpeed => _moveSpeed;
+        public Vector2 MoveInput { get; private set; }
+        public bool IsSprinting { get; private set; }
+
+        public IdleState IdleState { get; private set; }
+        public MoveState MoveState { get; private set; }
         #endregion
 
         #region Unity Lifecycle Methods
@@ -49,13 +58,18 @@ namespace Projects.Player
             _playerInput = GetComponent<PlayerInput>();
             _binder = new PlayerBinder(_playerInput);
 
-            _entity = GetComponent<EntityController>();
-            _entity?.SetMoveSpeed(_moveSpeed);
+            if (_animator == null)
+                _animator = GetComponentInChildren<Animator>();
+
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
 
-            _movementGround = new MoveInGround(_rb, transform, _binder, _moveSpeed);
             _checkLayer = new CheckLayer(_cameraPlayer, _rayLength, _walkableLayers);
+
+            _stateMachine = new StateMachine();
+            IdleState = new IdleState(this, _stateMachine);
+            MoveState = new MoveState(this, _stateMachine);
+            _stateMachine.Initialize(IdleState);
         }
 
         private void OnEnable() => _binder?.EnableAll();
@@ -64,6 +78,7 @@ namespace Projects.Player
 
         private void Update()
         {
+            ReadInput();
             ControllerView();
             _checkLayer.CheckSurface();
 
@@ -71,25 +86,24 @@ namespace Projects.Player
             if (_checkLayer.IsGrounded && jumpAction != null && jumpAction.WasPressedThisFrame())
                 PlayerJump();
 
+            _stateMachine.Update();
             DebugLog();
         }
 
         private void FixedUpdate()
         {
-            SelectMovementState();
-            _currentMovement?.Move();
+            _stateMachine.FixedUpdate();
         }
         #endregion
 
         #region Movement & Action Logic
-        private void SelectMovementState()
+        private void ReadInput()
         {
-            // shortcut: chưa có MoveInWater, mọi bề mặt tạm dùng MoveInGround
-            _currentMovement = _checkLayer.surface switch
-            {
-                CheckLayer.SurfaceType.Ground => _movementGround,
-                _ => _movementGround
-            };
+            InputAction moveAction = _binder.GetAction(NameInputAction.Move);
+            MoveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
+
+            InputAction sprintAction = _binder.GetAction(NameInputAction.Sprint);
+            IsSprinting = sprintAction != null && sprintAction.IsPressed();
         }
 
         private void PlayerJump()
@@ -117,9 +131,10 @@ namespace Projects.Player
             if (_textLog == null) return;
 
             _currentSpeed = new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z).magnitude;
-            _textLog.text = $"Tốc độ: {_currentSpeed:F1}\n" +
-                            $"Bề mặt: {_checkLayer.surface}\n" +
-                            $"Chạm đất: {_checkLayer.IsGrounded}";
+            _textLog.text = $"State: {_stateMachine.CurrentState?.GetType().Name}\n" +
+                            $"Sppeed: {_currentSpeed:F1}\n" +
+                            $"Type Surface: {_checkLayer.Surface}\n" +
+                            $"Is ground: {_checkLayer.IsGrounded}";
         }
         #endregion
     }
