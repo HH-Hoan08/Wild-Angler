@@ -3632,7 +3632,7 @@ MonoBehaviour:
   _jumpForce: 5
   _cameraPlayer: {fileID: 330585546}
   _sentiviteMouse: 0.1
-  _rayLength: 2
+  _rayLength: 1.5
   _walkableLayers:
     serializedVersion: 2
     m_Bits: 24

@@ -13,7 +13,7 @@ namespace Projects.Player.States
 
         public override void Enter()
         {   
-            Rb.useGravity = true;
+            Rb.useGravity = true; 
             if (Anim != null) Anim.CrossFadeInFixedTime(JumpHash, 0.1f);
             Rb.linearVelocity = new Vector3(Rb.linearVelocity.x, 0f, Rb.linearVelocity.z);
             Rb.AddForce(Vector3.up * Player.JumpForce, ForceMode.Impulse);

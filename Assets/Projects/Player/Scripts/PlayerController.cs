@@ -36,6 +36,7 @@ namespace Projects.Player
         private PlayerBinder _binder;
         private CheckLayer _checkLayer;
         private StateMachine _stateMachine;
+        private CapsuleCollider _collider;
 
         private float _currentSpeed;
         private float _xRotation = 0f;
@@ -62,9 +63,11 @@ namespace Projects.Player
         {
             _rb = GetComponent<Rigidbody>();
             _rb.constraints = RigidbodyConstraints.FreezeRotation;
+            _collider = GetComponent<CapsuleCollider>();
 
             _playerInput = GetComponent<PlayerInput>();
             _binder = new PlayerBinder(_playerInput);
+
 
             if (_animator == null)
                 _animator = GetComponentInChildren<Animator>();
@@ -72,7 +75,7 @@ namespace Projects.Player
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
 
-            _checkLayer = new CheckLayer(_cameraPlayer, _rayLength, _walkableLayers);
+            _checkLayer = new CheckLayer(_collider, _rayLength, _walkableLayers);
 
             _stateMachine = new StateMachine();
             IdleState = new IdleState(this, _stateMachine);
@@ -112,19 +115,18 @@ namespace Projects.Player
             IsSprinting = sprintAction != null && sprintAction.IsPressed();
             
             InputAction jumpAction = _binder.GetAction(NameInputAction.Jump);
-            JumpInput = jumpAction != null && jumpAction.IsPressed();
+            JumpInput = jumpAction != null && jumpAction.WasPressedThisFrame();
 
             _stateMachine.AddTransition(IdleState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
-            _stateMachine.AddTransition(IdleState, JumpState, () => JumpInput);
+            _stateMachine.AddTransition(IdleState, JumpState, () => JumpInput && IsGround);
 
             _stateMachine.AddTransition(MoveState, IdleState, () => MoveInput.sqrMagnitude <= 0.01f);
-            _stateMachine.AddTransition(MoveState, JumpState, () => JumpInput);
+            _stateMachine.AddTransition(MoveState, JumpState, () => JumpInput && IsGround);
 
-            _stateMachine.AddTransition(JumpState, IdleState, () => JumpInput);
+            _stateMachine.AddTransition(JumpState, IdleState, () => MoveInput.sqrMagnitude <= 0.01f);
             _stateMachine.AddTransition(JumpState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
 
         }
-
         private void ControllerView()
         {
             InputAction lookAction = _binder.GetAction(NameInputAction.Look);
@@ -155,6 +157,15 @@ namespace Projects.Player
                             $"Sppeed: {_currentSpeed:F1}\n" +
                             $"Type Surface: {_checkLayer.Surface}\n" +
                             $"Is ground: {IsGround}";
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            CapsuleCollider cap = _collider != null ? _collider : GetComponent<CapsuleCollider>();
+            if (cap == null) return;
+            Vector3 center = cap.bounds.center;
+            Gizmos.color = _checkLayer != null && IsGround ? Color.green : Color.red;
+            Gizmos.DrawLine(center, center + Vector3.down * _rayLength);
         }
         #endregion
     }

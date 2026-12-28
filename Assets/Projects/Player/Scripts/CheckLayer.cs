@@ -11,21 +11,21 @@ namespace Projects.Player
 
         public SurfaceType Surface { get; private set; } = SurfaceType.None;
 
-        private readonly Transform _origin;
+        private readonly CapsuleCollider _capsule;
         private readonly float _rayLength;
         private readonly LayerMask _walkableLayers;
         private RaycastHit _groundHit;
 
-        public CheckLayer(Transform origin, float rayLength, LayerMask walkableLayers)
+        public CheckLayer(CapsuleCollider capsule, float rayLength, LayerMask walkableLayers)
         {
-            _origin = origin;
+            _capsule = capsule;
             _rayLength = rayLength;
             _walkableLayers = walkableLayers;
         }
 
         public void CheckSurface()
         {
-            if (!Physics.Raycast(_origin.position, Vector3.down, out _groundHit, _rayLength, _walkableLayers))
+            if (!Physics.Raycast(_capsule.bounds.center, Vector3.down, out _groundHit, _rayLength, _walkableLayers))
             {
                 Surface = SurfaceType.None;
                 return;
