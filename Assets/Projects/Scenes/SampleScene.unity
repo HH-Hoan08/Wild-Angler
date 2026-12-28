@@ -3607,6 +3607,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 64c48ac3-9d5b-4c37-b6d2-089da1e3ddd5
     m_ActionName: 'Player/Caught[/Keyboard/g]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 33b666d4-14e8-441d-9f37-a651591e3e8f
+    m_ActionName: 'Player/Fly[/Keyboard/space]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player

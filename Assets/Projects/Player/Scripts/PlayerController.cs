@@ -2,6 +2,7 @@ using Projects.Core.FSM;
 using Projects.Player.States;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace Projects.Player
@@ -42,11 +43,18 @@ namespace Projects.Player
         public Rigidbody Rb => _rb;
         public Animator Anim => _animator;
         public float MoveSpeed => _moveSpeed;
+        public Vector3 MoveDirection => (transform.forward * MoveInput.y + transform.right * MoveInput.x).normalized;
+
         public Vector2 MoveInput { get; private set; }
         public bool IsSprinting { get; private set; }
-
+        public bool JumpInput {get; private set; }
+        public bool FlyInput {get; private set; }
+        public float JumpForce => _jumpForce;
+        public bool IsGround => _checkLayer.Surface == CheckLayer.SurfaceType.Ground;
         public IdleState IdleState { get; private set; }
         public MoveState MoveState { get; private set; }
+        public JumpState JumpState { get; private set; }
+
         #endregion
 
         #region Unity Lifecycle Methods
@@ -69,6 +77,7 @@ namespace Projects.Player
             _stateMachine = new StateMachine();
             IdleState = new IdleState(this, _stateMachine);
             MoveState = new MoveState(this, _stateMachine);
+            JumpState = new JumpState(this, _stateMachine);
             _stateMachine.Initialize(IdleState);
         }
 
@@ -81,10 +90,6 @@ namespace Projects.Player
             ReadInput();
             ControllerView();
             _checkLayer.CheckSurface();
-
-            InputAction jumpAction = _binder.GetAction(NameInputAction.Jump);
-            if (_checkLayer.IsGrounded && jumpAction != null && jumpAction.WasPressedThisFrame())
-                PlayerJump();
 
             _stateMachine.Update();
             DebugLog();
@@ -99,17 +104,25 @@ namespace Projects.Player
         #region Movement & Action Logic
         private void ReadInput()
         {
+            
             InputAction moveAction = _binder.GetAction(NameInputAction.Move);
             MoveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
 
             InputAction sprintAction = _binder.GetAction(NameInputAction.Sprint);
             IsSprinting = sprintAction != null && sprintAction.IsPressed();
-        }
+            
+            InputAction jumpAction = _binder.GetAction(NameInputAction.Jump);
+            JumpInput = jumpAction != null && jumpAction.IsPressed();
 
-        private void PlayerJump()
-        {
-            _rb.linearVelocity = new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
-            _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+            _stateMachine.AddTransition(IdleState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
+            _stateMachine.AddTransition(IdleState, JumpState, () => JumpInput);
+
+            _stateMachine.AddTransition(MoveState, IdleState, () => MoveInput.sqrMagnitude <= 0.01f);
+            _stateMachine.AddTransition(MoveState, JumpState, () => JumpInput);
+
+            _stateMachine.AddTransition(JumpState, IdleState, () => JumpInput);
+            _stateMachine.AddTransition(JumpState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
+
         }
 
         private void ControllerView()
@@ -123,6 +136,13 @@ namespace Projects.Player
             _cameraPlayer.localRotation = Quaternion.Euler(_xRotation, 0f, 0f);
             transform.Rotate(Vector3.up * mouseDelta.x);
         }
+
+        public void ApplyHorizontalVelocity(float speed)
+        {
+            Vector3 dir = MoveDirection;
+            Rb.linearVelocity = new Vector3(dir.x * speed, Rb.linearVelocity.y, dir.z * speed);
+        }
+
         #endregion
 
         #region Debugging
@@ -134,7 +154,7 @@ namespace Projects.Player
             _textLog.text = $"State: {_stateMachine.CurrentState?.GetType().Name}\n" +
                             $"Sppeed: {_currentSpeed:F1}\n" +
                             $"Type Surface: {_checkLayer.Surface}\n" +
-                            $"Is ground: {_checkLayer.IsGrounded}";
+                            $"Is ground: {IsGround}";
         }
         #endregion
     }

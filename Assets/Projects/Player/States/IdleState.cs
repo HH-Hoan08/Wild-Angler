@@ -19,10 +19,6 @@ namespace Projects.Player.States
 
         public override void Update()
         {
-            if (Player.MoveInput.sqrMagnitude > 0.01f)
-            {
-                Machine.ChangeState(Player.MoveState);
-            }
         }
     }
 }

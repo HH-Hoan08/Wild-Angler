@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace Projects.Player
 {
-    public enum NameInputAction { Move, Jump, Sprint, Look }
+    public enum NameInputAction { Move, Jump, Sprint, Look , Fly}
 
     public class PlayerBinder
     {

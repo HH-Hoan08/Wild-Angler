@@ -10,7 +10,6 @@ namespace Projects.Player
         private static readonly int GroundLayer = LayerMask.NameToLayer("Ground");
 
         public SurfaceType Surface { get; private set; } = SurfaceType.None;
-        public bool IsGrounded => Surface != SurfaceType.None;
 
         private readonly Transform _origin;
         private readonly float _rayLength;
