@@ -1,4 +1,3 @@
-using System;
 namespace Projects.Core.FSM
 {
     public interface IState

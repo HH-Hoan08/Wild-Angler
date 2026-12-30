@@ -2,7 +2,6 @@ using Projects.Core.FSM;
 using Projects.Player.States;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace Projects.Player
@@ -14,6 +13,7 @@ namespace Projects.Player
         [Header("Movement Settings / Cài đặt di chuyển")]
         [SerializeField] private float _moveSpeed = 5f;
         [SerializeField] private float _jumpForce = 5f;
+        [SerializeField] private float _staminaMax = 100f;
 
         [Header("Look / Camera Settings / Cài đặt góc nhìn Camera")]
         [SerializeField] private Transform _cameraPlayer;
@@ -50,6 +50,8 @@ namespace Projects.Player
         public bool IsSprinting { get; private set; }
         public bool JumpInput {get; private set; }
         public bool FlyInput {get; private set; }
+        public float StaminaMax => _staminaMax;
+        public float CurrentStamina {get; set; }
         public float JumpForce => _jumpForce;
         public bool IsGround => _checkLayer.Surface == CheckLayer.SurfaceType.Ground;
         public IdleState IdleState { get; private set; }
@@ -60,7 +62,7 @@ namespace Projects.Player
 
         #region Unity Lifecycle Methods
         private void Awake()
-        {
+        {   
             _rb = GetComponent<Rigidbody>();
             _rb.constraints = RigidbodyConstraints.FreezeRotation;
             _collider = GetComponent<CapsuleCollider>();
@@ -68,6 +70,7 @@ namespace Projects.Player
             _playerInput = GetComponent<PlayerInput>();
             _binder = new PlayerBinder(_playerInput);
 
+            CurrentStamina = _staminaMax;
 
             if (_animator == null)
                 _animator = GetComponentInChildren<Animator>();
@@ -81,6 +84,15 @@ namespace Projects.Player
             IdleState = new IdleState(this, _stateMachine);
             MoveState = new MoveState(this, _stateMachine);
             JumpState = new JumpState(this, _stateMachine);
+            _stateMachine.AddTransition(IdleState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
+            _stateMachine.AddTransition(IdleState, JumpState, () => JumpInput && IsGround);
+
+            _stateMachine.AddTransition(MoveState, IdleState, () => MoveInput.sqrMagnitude <= 0.01f);
+            _stateMachine.AddTransition(MoveState, JumpState, () => JumpInput && IsGround);
+
+            _stateMachine.AddTransition(JumpState, IdleState, () => MoveInput.sqrMagnitude <= 0.01f);
+            _stateMachine.AddTransition(JumpState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
+
             _stateMachine.Initialize(IdleState);
         }
 
@@ -107,7 +119,6 @@ namespace Projects.Player
         #region Movement & Action Logic
         private void ReadInput()
         {
-            
             InputAction moveAction = _binder.GetAction(NameInputAction.Move);
             MoveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
 
@@ -116,16 +127,6 @@ namespace Projects.Player
             
             InputAction jumpAction = _binder.GetAction(NameInputAction.Jump);
             JumpInput = jumpAction != null && jumpAction.WasPressedThisFrame();
-
-            _stateMachine.AddTransition(IdleState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
-            _stateMachine.AddTransition(IdleState, JumpState, () => JumpInput && IsGround);
-
-            _stateMachine.AddTransition(MoveState, IdleState, () => MoveInput.sqrMagnitude <= 0.01f);
-            _stateMachine.AddTransition(MoveState, JumpState, () => JumpInput && IsGround);
-
-            _stateMachine.AddTransition(JumpState, IdleState, () => MoveInput.sqrMagnitude <= 0.01f);
-            _stateMachine.AddTransition(JumpState, MoveState, () => MoveInput.sqrMagnitude > 0.01f);
-
         }
         private void ControllerView()
         {

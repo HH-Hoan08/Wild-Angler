@@ -8,16 +8,19 @@ namespace Projects.Core.GameBus
     {
         [SerializeField] private TMP_Text _statusText;
         [SerializeField] private Slider _hpSlider;
+        [SerializeField] private Slider _staminaSlider;
         private void OnEnable()
         {
             GenericEventBus<PlayerDamgeEvent>.Subscribe(OnPlayerDamaged);
             GenericEventBus<FishCaughtEvent>.Subscribe(OnFishCaught);
+            GenericEventBus<PlayerStaminaEvent>.Subscribe(OnChangeStamina);
         }
 
         private void OnDisable()
         {
             GenericEventBus<PlayerDamgeEvent>.Unsubscribe(OnPlayerDamaged);
             GenericEventBus<FishCaughtEvent>.Unsubscribe(OnFishCaught);
+            GenericEventBus<PlayerStaminaEvent>.Unsubscribe(OnChangeStamina);
         }
 
         private void OnPlayerDamaged(PlayerDamgeEvent e)
@@ -33,6 +36,13 @@ namespace Projects.Core.GameBus
         {
             if (_statusText != null)
                 _statusText.text = $"Caught: {e.fishName} (+{e.score})";
+        }
+
+        private void OnChangeStamina(PlayerStaminaEvent e)
+        {
+            if (_staminaSlider != null)
+                _staminaSlider.value = e.maxStamina > 0f ? Mathf.Clamp01(e.currentStamina / e.maxStamina) : 0f;
+                
         }
     }
 }

@@ -1,5 +1,3 @@
-using System;
-using Projects.Core;
 namespace Projects.Core.EventBus
 {
     #region Event for player
@@ -18,6 +16,17 @@ namespace Projects.Core.EventBus
             this.healthPoint = healthPoint;
         }
     }
+
+    public readonly struct PlayerStaminaEvent : IEvent
+    {
+        public readonly float currentStamina;
+        public readonly float maxStamina;
+        public PlayerStaminaEvent(float current, float max)
+        {
+            currentStamina = current;
+            maxStamina = max;
+        }
+    }
     #endregion
 
     public readonly struct FishCaughtEvent : IEvent
@@ -31,4 +40,5 @@ namespace Projects.Core.EventBus
             this.score = score;
         }
     }
+    
 }
