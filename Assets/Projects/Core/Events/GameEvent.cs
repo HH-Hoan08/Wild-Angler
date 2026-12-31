@@ -1,3 +1,4 @@
+using Projects.Core.EventBus;
 namespace Projects.Core.Events
 {
     #region Event for player
