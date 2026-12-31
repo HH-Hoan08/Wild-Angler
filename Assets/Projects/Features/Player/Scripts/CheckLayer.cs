@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Projects.Player
+namespace Projects.Features.Player
 {
     public class CheckLayer
     {

@@ -1,7 +1,7 @@
 using UnityEngine;
 using Projects.Core.FSM;
 
-namespace Projects.Player.Scripts
+namespace Projects.Features.Player.States
 {
     public abstract class BaseEntityState : IState
     {

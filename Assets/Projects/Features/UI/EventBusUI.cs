@@ -2,7 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Projects.Core.EventBus;
-namespace Projects.Core.GameBus
+using Projects.Core.Events;
+namespace Projects.Features.UI
 {
     public class EventBusUI : MonoBehaviour
     {

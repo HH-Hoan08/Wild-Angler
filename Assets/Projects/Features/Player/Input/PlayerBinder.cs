@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
-namespace Projects.Player
+namespace Projects.Features.Player.Input
 {
     public enum NameInputAction { Move, Jump, Sprint, Look , Fly}
 

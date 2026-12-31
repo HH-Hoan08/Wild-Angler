@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Projects.Player
+using Projects.Features.Player.Input;
+
+namespace Projects.Features.Player.Legacy
 {
     public abstract class AbsMove
     {

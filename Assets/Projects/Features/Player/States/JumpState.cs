@@ -1,8 +1,7 @@
-using Projects.Player.Scripts;
 using UnityEngine;
 using Projects.Core.FSM;
 
-namespace Projects.Player.States
+namespace Projects.Features.Player.States
 {
     public class JumpState : BaseEntityState
     {

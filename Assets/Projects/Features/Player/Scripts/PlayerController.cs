@@ -1,10 +1,11 @@
 using Projects.Core.FSM;
-using Projects.Player.States;
+using Projects.Features.Player.Input;
+using Projects.Features.Player.States;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Projects.Player
+namespace Projects.Features.Player
 {
     [RequireComponent(typeof(PlayerInput), typeof(Rigidbody), typeof(CapsuleCollider))]
     public class PlayerController : MonoBehaviour

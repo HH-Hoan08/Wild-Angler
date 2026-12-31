@@ -1,10 +1,10 @@
-using Projects.Player.Scripts;
 using UnityEngine;
 using Projects.Core.FSM;
 using Projects.Core.EventBus;
+using Projects.Core.Events;
 using System;
 
-namespace Projects.Player.States
+namespace Projects.Features.Player.States
 {
     public class MoveState : BaseEntityState
     {
