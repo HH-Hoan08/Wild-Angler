@@ -3,7 +3,12 @@ using UnityEngine;
 
 namespace Projects.Core.ObjectPool
 {
-    public class ComponentPool<T> where T : Component
+    public interface IComponentPool
+    {
+        void Clear();
+    }
+
+    public class ComponentPool<T> : IComponentPool where T : Component
     {
         private readonly Stack<T> _stack = new Stack<T>();
         private readonly T _prefab;
@@ -42,7 +47,12 @@ namespace Projects.Core.ObjectPool
 
         public void Clear()
         {
-            _stack.Clear();
+            while (_stack.Count > 0)
+            {
+                T item = _stack.Pop();
+                if (item != null)
+                    Object.Destroy(item.gameObject);
+            }
         }
     }
 }
